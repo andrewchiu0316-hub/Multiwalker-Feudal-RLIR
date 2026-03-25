@@ -1,0 +1,12 @@
+# Python 暫存檔
+__pycache__/
+*.pyc
+
+# 虛擬環境 (如果有使用的話)
+venv/
+env/
+
+# 強化學習模型權重與日誌 (避免 GitHub 爆滿)
+*.pth
+log/
+runs/

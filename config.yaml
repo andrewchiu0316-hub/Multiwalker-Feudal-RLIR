@@ -1,0 +1,20 @@
+# ==========================================
+# Feudal RLIR for Multiwalker - Config
+# ==========================================
+
+# --- 學習率與網路維度 (Network & Optimization) ---
+manager_lr: 0.0001           # Manager 學習率 (通常比 Worker 小一點，求穩定)
+worker_lr: 0.0003            # Worker 學習率 (標準 Actor-Critic 起手式)
+manager_hidden_dim: 256      # Manager 網路隱藏層維度
+worker_hidden_dim: 256       # Worker 網路隱藏層維度
+
+# --- 強化學習基礎參數 (RL Basics) ---
+gamma: 0.99                  # 折扣因子 (Discount factor)，看多遠的未來
+lambda: 0.95                 # GAE 的 lambda，平衡 Bias 與 Variance
+c_steps: 20                  # Manager 產生 Goal 的頻率，同時也是 on-policy 收集資料的 Segment 長度
+
+# --- 獎勵權重與 Loss 係數 (Loss Coefficients) ---
+alpha: 1.0                   # 內在獎勵 (Intrinsic Reward) 的權重
+eta: 1.0                     # 外在獎勵 (Extrinsic Reward) 的權重
+beta: 0.5                    # Manager 的 Value Loss 權重 (通常設 0.5)
+entropy_coef: 0.01           # 鼓勵 Worker 探索的 Entropy 係數 (連續動作環境通常設小一點)
